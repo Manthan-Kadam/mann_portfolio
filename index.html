@@ -3,279 +3,438 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manthan Kadam - Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <title>Manthan Kadam | Portfolio</title>
+    <meta name="description" content="Interactive 3D city-ride portfolio of Manthan Kadam — Python &amp; AI Automation Developer, React &amp; Node.js Engineer.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <style>
-        .hero-image img {
-            width: 100%;
-            max-width: 600px;
-            height: auto;
-            display: block;
-            margin: 0 auto;
-            border-radius: 18px;
-            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.12);
-            object-fit: cover;
-        }
-        @media (max-width: 768px) {
-            .hero-image img {
-                width: 98vw;
-                max-width: 480px;
-                min-width: 180px;
-                margin: 0 auto;
-            }
-        }
-        @media (max-width: 480px) {
-            .hero-image img {
-                max-width: 99vw;
-                min-width: 120px;
-            }
-        }
-    </style>
 </head>
 <body>
-    <nav class="master-navbar">
-        <div class="container">
-            <div class="nav-menu" id="nav-menu">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#contact" class="nav-link">Contact</a>
-            </div>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
+    <!-- Full-Bleed Closed-Loop 3D City World -->
+    <canvas id="world-canvas" aria-hidden="true"></canvas>
 
-    <section id="home" class="hero">
-        <div class="container hero-container">
-            <div class="hero-content">
-                <h1 class="hero-title">Manthan Kadam</h1>
-                <h2 class="hero-subtitle">Full Stack Developer & AI Innovator</h2>
-                <p class="hero-description">
-                    Passionate about crafting exceptional digital experiences that bridge imagination and technology. 
-                    Let's build something extraordinary together.
+    <!-- Minimal Top Bar -->
+    <header class="site-header" id="site-header">
+        <div class="nav-container">
+            <a href="#stop-0" class="brand-logo" data-jump="0" aria-label="Manthan Kadam Home">
+                <span class="brand-badge">MK</span>
+                <span class="brand-text">Manthan<span class="accent">.dev</span></span>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu" aria-label="Primary Navigation">
+                <button type="button" class="nav-link active" data-jump="0">Hi</button>
+                <button type="button" class="nav-link" data-jump="1">Experience</button>
+                <button type="button" class="nav-link" data-jump="2">Projects</button>
+                <button type="button" class="nav-link" data-jump="3">Skills</button>
+                <button type="button" class="nav-link" data-jump="4">Education</button>
+                <button type="button" class="nav-link" data-jump="5">Contact</button>
+            </nav>
+
+            <div class="nav-controls">
+                <button type="button" class="cruise-btn" id="cruise-btn" title="Auto-Cruise around city">
+                    <i class="fas fa-play"></i> Cruise
+                </button>
+
+                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        <div class="scroll-progress-track" aria-hidden="true">
+            <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+        </div>
+    </header>
+
+    <!-- Bottom Center Scroll Hint -->
+    <div class="ride-hint" id="ride-hint">
+        <span><i class="fas fa-angles-down"></i> SCROLL, PRESS &uarr; &darr;, OR CLICK CRUISE TO RIDE</span>
+    </div>
+
+    <!-- Side Route Dots -->
+    <aside class="route-rail" aria-label="City route stops">
+        <button type="button" class="rail-dot active" data-jump="0" title="Intro"></button>
+        <button type="button" class="rail-dot" data-jump="1" title="Experience"></button>
+        <button type="button" class="rail-dot" data-jump="2" title="Projects"></button>
+        <button type="button" class="rail-dot" data-jump="3" title="Skills"></button>
+        <button type="button" class="rail-dot" data-jump="4" title="Education"></button>
+        <button type="button" class="rail-dot" data-jump="5" title="Contact"></button>
+    </aside>
+
+    <!-- Fixed Smooth-Transitioning Stage -->
+    <div class="stage-overlay" id="stage-overlay">
+        <!-- STOP 0: HI! INTRO (Left) -->
+        <section class="stage-card align-left active" data-stop="0" aria-label="Introduction">
+            <div class="glass-card">
+                <div class="hero-profile-row">
+                    <div class="avatar-ring">
+                        <img src="your-image.jpg" alt="Manthan Kadam">
+                    </div>
+                    <div>
+                        <span class="status-pill"><span class="pulse-dot"></span> Open to Roles</span>
+                        <h1 class="hi-heading">HI!</h1>
+                    </div>
+                </div>
+
+                <h2 class="hero-name">I&rsquo;m <span class="gradient-text">Manthan Kadam</span></h2>
+                <p class="hero-role">Python &amp; AI Automation Developer &bull; React &amp; Node.js Engineer</p>
+
+                <p class="hero-bio">
+                    Motivated Python Developer with hands-on experience in AI Automation, Agentic AI, and coding-agent workflows. Passionate about building intelligent automation solutions and full-stack web apps with React.js &amp; Node.js.
                 </p>
-                <div class="hero-actions">
-                    <a href="#projects" class="btn btn-primary">Explore My Work</a>
-                    <a href="#contact" class="btn btn-outline">Let's Connect</a>
-                </div>
-                <div class="hero-socials">
-                    <a href="https://github.com/yourusername" target="_blank" class="social-link">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/yourusername" target="_blank" class="social-link">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                    <a href="mailto:your.email@example.com" class="social-link">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="your-image.jpg" alt="Your Photo">
-            </div>
-        </div>
-        <div class="hero-background"></div>
-    </section>
 
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-container">
-                <div class="about-content">
-                    <h3 class="about-subtitle">Who I Am</h3>
-                    <p class="about-text">My name is Manthan Kadam H., a 20-year-old Computer Science Engineering student currently in my third year at an engineering college in Bardoli, Gujarat. I come from Surat, a city known for its energy and growth. My interest in technology began at an early age, driving me to explore computers, programming, and how software shapes the modern world. Choosing computer science as my field of study has allowed me to dive deeper into areas like software development, artificial intelligence, and data science.</p>
-                    
-                    <p class="about-text">I actively take part in coding challenges, technical seminars, and workshops to improve my practical knowledge and stay updated with new technologies. I enjoy building creative and useful projects that solve real-world problems. I'm disciplined, curious, and constantly striving to grow both personally and professionally. My goal is to become a skilled developer and contribute meaningfully to the tech industry.</p>
-                    
-                    <div class="about-stats">
-                        <div class="stat">
-                            <span class="stat-number">2+</span>
-                            <span class="stat-label">Years Experience</span>
+                <div class="social-row">
+                    <a href="https://github.com/Manthan-Kadam" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="https://www.linkedin.com/in/manthan-kadam-cse-tech-dev" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+                    <a href="mailto:kadammann31@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+                    <a href="tel:+919016991020"><i class="fas fa-phone"></i> 9016991020</a>
+                </div>
+
+                <div class="step-footer">
+                    <span class="step-count">01 / 06</span>
+                    <button type="button" class="step-next-btn" data-jump="1">Experience <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STOP 1: EXPERIENCE DEEP DIVE (Right) -->
+        <section class="stage-card align-right" data-stop="1" aria-label="Experience">
+            <div class="glass-card wide-card">
+                <span class="card-kicker">01 &bull; EXPERIENCE</span>
+                <h2 class="card-title">Work &amp; <span class="gradient-text">Tasks Completed</span></h2>
+
+                <!-- Interactive Experience Role Tabs -->
+                <div class="inner-tabs" role="tablist" aria-label="Select work experience">
+                    <button type="button" class="exp-tab active" data-exp="sphere">Sphere Plugins</button>
+                    <button type="button" class="exp-tab" data-exp="qspiders">QSpiders, Pune</button>
+                </div>
+
+                <!-- Role 1: Sphere Plugins (Aug 2026 - 12 Nov 2026) -->
+                <div class="exp-detail active" id="exp-sphere">
+                    <div class="block-head">
+                        <div>
+                            <h3>Python &amp; React Developer Trainee</h3>
+                            <p class="block-org">Sphere Plugins</p>
                         </div>
-                        <div class="stat">
-                            <span class="stat-number">15+</span>
-                            <span class="stat-label">Projects</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-number">5+</span>
-                            <span class="stat-label">Happy Clients</span>
-                        </div>
+                        <span class="block-date">Aug 2026 &ndash; 12 Nov 2026</span>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">My Skills</h2>
-            <div class="skills-container">
-                <div class="skill-category">
-                    <h3 class="category-title">Frontend Development</h3>
-                    <div class="skills-grid">
-                        <div class="skill-item">
-                            <i class="fab fa-html5"></i>
-                            <span>HTML5</span>
-                            <div class="skill-level">
-                                <div class="skill-progress" style="width: 90%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-css3-alt"></i>
-                            <span>CSS3</span>
-                            <div class="skill-level">
-                                <div class="skill-progress" style="width: 85%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-js"></i>
-                            <span>JavaScript</span>
-                            <div class="skill-level">
-                                <div class="skill-progress" style="width: 80%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-react"></i>
-                            <span>React</span>
-                            <div class="skill-level">
-                                <div class="skill-progress" style="width: 75%"></div>
-                            </div>
-                        </div>
+                    <p class="block-desc">
+                        Worked hands-on across AI automation, Agentic AI workflows, Python tooling, quality testing, and React.js frontend enhancements.
+                    </p>
+
+                    <ul class="clean-list">
+                        <li><i class="fas fa-diagram-project"></i> <strong>Coding-Agent Workflows:</strong> Built and tested multi-step AI coding-agent workflows and AI-powered task execution pipelines.</li>
+                        <li><i class="fas fa-brain"></i> <strong>Context Engineering &amp; Local LLMs:</strong> Implemented context engineering strategies, agent detection logic, and local LLM integrations.</li>
+                        <li><i class="fab fa-python"></i> <strong>Python Automation Scripts:</strong> Developed Python automation utilities to streamline repetitive engineering and validation workflows.</li>
+                        <li><i class="fas fa-bug-slash"></i> <strong>Testing, Debugging &amp; React.js:</strong> Performed end-to-end application testing, bug fixing, and shipped React.js module improvements.</li>
+                    </ul>
+
+                    <div class="pill-wrap" style="margin-top: 0.55rem;">
+                        <span class="hot">Agentic AI</span>
+                        <span class="hot">Coding-Agent Workflows</span>
+                        <span>Context Engineering</span>
+                        <span>Local LLMs</span>
+                        <span>Python Automation</span>
+                        <span>React.js</span>
+                        <span>Testing &amp; Debugging</span>
                     </div>
                 </div>
 
-                <div class="skill-category">
-                    <h3 class="category-title">Backend Development</h3>
-                    <div class="skills-grid">
-                        <div class="skill-item">
-                            <i class="fab fa-node-js"></i>
-                            <span>Node.js</span>
-                            <div class="skill-level">
-                                <div class="skill-progress" style="width: 85%"></div>
-                            </div>
+                <!-- Role 2: QSpiders Pune (4 Months) -->
+                <div class="exp-detail" id="exp-qspiders">
+                    <div class="block-head">
+                        <div>
+                            <h3>Python Full Stack Development Intern</h3>
+                            <p class="block-org">QSpiders, Pune</p>
                         </div>
-                        <div class="skill-item">
-                            <i class="fas fa-database"></i>
-                            <span>MongoDB</span>
-                            <div class="skill-level">
-                                <div class="skill-progress" style="width: 80%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-python"></i>
-                            <span>Python</span>
-                            <div class="skill-level">
-                                <div class="skill-progress" style="width: 75%"></div>
-                            </div>
-                        </div>
+                        <span class="block-date">4 Months Internship</span>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <div class="project-preview">
-                                <i class="fas fa-code"></i>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-category">Web Development</span>
-                        <h3 class="project-title">AI-Powered Portfolio</h3>
-                        <p class="project-description">A modern portfolio with cyberpunk aesthetics using Three.js animations and AI-driven interactions.</p>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">HTML5</span>
-                            <span class="tech-tag">CSS3</span>
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag">Three.js</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="#" class="project-btn primary">View Live <i class="fas fa-external-link-alt"></i></a>
-                            <a href="#" class="project-btn secondary">Source <i class="fab fa-github"></i></a>
-                        </div>
+                    <p class="block-desc">
+                        Completed an intensive 4-month full-stack internship mastering Python programming, relational databases, and core web development.
+                    </p>
+
+                    <ul class="clean-list">
+                        <li><i class="fas fa-code"></i> <strong>Full-Stack Tasks &amp; Mini Projects:</strong> Built hands-on assignments and mini projects combining Python backend logic with HTML, CSS, and JavaScript.</li>
+                        <li><i class="fas fa-database"></i> <strong>Database Management &amp; SQL:</strong> Practiced schema design and SQL queries across DDL, DML, DQL, DCL, TCL, Joins, and Subqueries.</li>
+                        <li><i class="fas fa-check-double"></i> <strong>Problem-Solving &amp; Debugging:</strong> Strengthened core software engineering, application flow debugging, and clean code structure.</li>
+                    </ul>
+
+                    <div class="pill-wrap" style="margin-top: 0.55rem;">
+                        <span class="hot">Python</span>
+                        <span class="hot">SQL</span>
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>Database Management</span>
                     </div>
                 </div>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <div class="project-preview">
-                                <i class="fas fa-shopping-cart"></i>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <span class="project-category">Full Stack</span>
-                        <h3 class="project-title">E-Commerce Platform</h3>
-                        <p class="project-description">A comprehensive e-commerce solution with real-time inventory management and AI-powered recommendations.</p>
-                        <div class="project-tech-stack">
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">Node.js</span>
-                            <span class="tech-tag">MongoDB</span>
-                            <span class="tech-tag">Redux</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="#" class="project-btn primary">View Live <i class="fas fa-external-link-alt"></i></a>
-                            <a href="#" class="project-btn secondary">Source <i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
+                <div class="step-footer">
+                    <button type="button" class="step-prev-btn" data-jump="0"><i class="fas fa-arrow-left"></i> Intro</button>
+                    <button type="button" class="step-next-btn" data-jump="2">Projects <i class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="contact" id="contact">
-        <div class="contact-container">
-            <div class="contact-info">
-                <h3>Contact Info</h3>
-                <div class="contact-info-item"><i class="fas fa-envelope"></i> manthan121@email.com</div>
-                <div class="contact-info-item"><i class="fas fa-phone"></i> +91 90169 91020</div>
-                <div class="contact-info-item"><i class="fas fa-map-marker-alt"></i> Surat, Gujarat</div>
-            </div>
-            <form class="contact-form">
-                <input type="text" placeholder="Your Name" required>
-                <input type="email" placeholder="Your Email" required>
-                <textarea rows="4" placeholder="Your Message" required></textarea>
-                <button type="submit">Send</button>
-            </form>
-        </div>
-    </section>
+        <!-- STOP 2: PROJECTS DEEP DIVE (Left) -->
+        <section class="stage-card align-left" data-stop="2" aria-label="Projects">
+            <div class="glass-card wide-card">
+                <span class="card-kicker">02 &bull; PROJECTS DEEP DIVE</span>
+                <h2 class="card-title">Real-World <span class="gradient-text">Solutions</span></h2>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2023 Manthan Kadam. All rights reserved.</p>
-                <div class="footer-social">
-                    <a href="#"><i class="fab fa-github"></i></a>
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#"><i class="fas fa-envelope"></i></a>
+                <!-- Interactive Project Selector Tabs -->
+                <div class="inner-tabs" role="tablist" aria-label="Select project details">
+                    <button type="button" class="proj-tab active" data-proj="ganpati">Ganpati Portal</button>
+                    <button type="button" class="proj-tab" data-proj="stock">Stock Market AI</button>
+                    <button type="button" class="proj-tab" data-proj="pixel">PixelStream</button>
+                </div>
+
+                <!-- Project 1: Ganpati Project (Shree Mahadev Yuvak Mandal) -->
+                <div class="proj-detail active" id="proj-ganpati">
+                    <div class="block-head">
+                        <div>
+                            <h3>Shree Mahadev Yuvak Mandal (Ganpati Portal)</h3>
+                            <p class="block-org">12-Month Fund Tracker &amp; Automated WhatsApp Bot</p>
+                        </div>
+                        <a href="https://github.com/Manthan-Kadam/mahadev-yuvak-mandal" target="_blank" rel="noopener noreferrer" class="mini-gh" aria-label="Ganpati Portal on GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+
+                    <div class="ps-box problem">
+                        <strong><i class="fas fa-triangle-exclamation"></i> Real-World Problem:</strong>
+                        <p>Local Ganesh Utsav mandals rely on manual paper notebooks, leading to missed monthly dues, tedious cash/UPI tracking, manual paper receipts, and poor financial transparency across members.</p>
+                    </div>
+
+                    <div class="ps-box solution">
+                        <strong><i class="fas fa-lightbulb"></i> How This Website Solves It:</strong>
+                        <ul class="clean-list">
+                            <li><i class="fas fa-table-cells"></i> <strong>12-Month Contribution Matrix:</strong> Color-coded Paid/Due tracking, UPI/Cash logs, expense ledger, and per-member digital passbooks.</li>
+                            <li><i class="fab fa-whatsapp"></i> <strong>Automated WhatsApp Bot (Baileys + Cron):</strong> Auto-sends 1st-of-month reminders at 9 AM with Gujarati <em>Bhai/Ben</em> salutations, instant digital receipts &amp; group reports.</li>
+                            <li><i class="fas fa-sync"></i> <strong>Real-Time Sync &amp; Self-Join:</strong> Multi-device sync, smartphone self-registration, UPI QR payments, and PIN-locked admin controls.</li>
+                        </ul>
+                    </div>
+
+                    <div class="pill-wrap">
+                        <span class="hot">React 19</span>
+                        <span class="hot">Node.js &amp; Express 5</span>
+                        <span>Tailwind CSS v4</span>
+                        <span>Baileys WhatsApp Bot</span>
+                        <span>Node-Cron</span>
+                        <span>REST API</span>
+                    </div>
+                </div>
+
+                <!-- Project 2: Stock Market Analysis Web App -->
+                <div class="proj-detail" id="proj-stock">
+                    <div class="block-head">
+                        <div>
+                            <h3>Stock Market Analysis Web Application</h3>
+                            <p class="block-org">MERN Stack &bull; Real-Time Data + AI Chatbot</p>
+                        </div>
+                        <a href="https://github.com/Manthan-Kadam?tab=repositories" target="_blank" rel="noopener noreferrer" class="mini-gh" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+
+                    <div class="ps-box problem">
+                        <strong><i class="fas fa-triangle-exclamation"></i> Real-World Problem:</strong>
+                        <p>Retail learners struggle to inspect market trends and get instant contextual explanations without jumping between fragmented tools.</p>
+                    </div>
+
+                    <div class="ps-box solution">
+                        <strong><i class="fas fa-lightbulb"></i> How This Website Solves It:</strong>
+                        <ul class="clean-list">
+                            <li><i class="fas fa-database"></i> <strong>Real-Time MERN Pipeline:</strong> Designed MongoDB schemas &amp; Express.js REST endpoints for fast real-time data storage and retrieval.</li>
+                            <li><i class="fas fa-robot"></i> <strong>Integrated AI Chatbot:</strong> Embedded an interactive AI assistant right in the React.js dashboard for dynamic user queries and insights.</li>
+                        </ul>
+                    </div>
+
+                    <div class="pill-wrap">
+                        <span class="hot">React.js</span>
+                        <span class="hot">Node.js</span>
+                        <span>Express.js</span>
+                        <span>MongoDB</span>
+                        <span>REST API</span>
+                        <span>AI Chatbot</span>
+                    </div>
+                </div>
+
+                <!-- Project 3: PixelStream -->
+                <div class="proj-detail" id="proj-pixel">
+                    <div class="block-head">
+                        <div>
+                            <h3>PixelStream</h3>
+                            <p class="block-org">Full-Stack Media Sharing Application</p>
+                        </div>
+                        <a href="https://github.com/Manthan-Kadam?tab=repositories" target="_blank" rel="noopener noreferrer" class="mini-gh" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+
+                    <div class="ps-box problem">
+                        <strong><i class="fas fa-triangle-exclamation"></i> Real-World Problem:</strong>
+                        <p>Creators need secure authentication and reliable cloud-based media publishing with a fast, responsive browsing experience.</p>
+                    </div>
+
+                    <div class="ps-box solution">
+                        <strong><i class="fas fa-lightbulb"></i> How This Website Solves It:</strong>
+                        <ul class="clean-list">
+                            <li><i class="fas fa-shield-halved"></i> <strong>Secure Auth &amp; Publishing:</strong> Built user authentication and cloud-based media publishing workflows backed by SQLAlchemy &amp; SQLite.</li>
+                            <li><i class="fas fa-bolt"></i> <strong>Modern React Frontend:</strong> Delivered a responsive, sleek React.js interface connected via clean RESTful APIs.</li>
+                        </ul>
+                    </div>
+
+                    <div class="pill-wrap">
+                        <span class="hot">React.js</span>
+                        <span class="hot">Python</span>
+                        <span>SQLAlchemy</span>
+                        <span>SQLite</span>
+                        <span>RESTful APIs</span>
+                        <span>HTML / CSS / JS</span>
+                    </div>
+                </div>
+
+                <div class="step-footer">
+                    <button type="button" class="step-prev-btn" data-jump="1"><i class="fas fa-arrow-left"></i> Experience</button>
+                    <button type="button" class="step-next-btn" data-jump="3">Skills <i class="fas fa-arrow-right"></i></button>
                 </div>
             </div>
-        </div>
-    </footer>
+        </section>
 
+        <!-- STOP 3: SKILLS (Right) -->
+        <section class="stage-card align-right" data-stop="3" aria-label="Skills">
+            <div class="glass-card">
+                <span class="card-kicker">03 &bull; SKILLS</span>
+                <h2 class="card-title">Technical <span class="gradient-text">Arsenal</span></h2>
+
+                <div class="skill-group">
+                    <h4><i class="fas fa-brain"></i> Agentic AI, LLMs &amp; Orchestration</h4>
+                    <div class="pill-wrap">
+                        <span class="hot">LangGraph</span>
+                        <span class="hot">LangChain</span>
+                        <span class="hot">RAG</span>
+                        <span class="hot">Agentic AI</span>
+                        <span>LLMs</span>
+                        <span>Prompt Engineering</span>
+                        <span>Context Engineering</span>
+                        <span>AI-Powered Workflows</span>
+                        <span>Task Automation</span>
+                        <span>ML Fundamentals</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h4><i class="fab fa-react"></i> Web &amp; Full Stack (React &amp; Node)</h4>
+                    <div class="pill-wrap">
+                        <span class="hot">React.js</span>
+                        <span class="hot">Node.js</span>
+                        <span class="hot">Express.js</span>
+                        <span class="hot">Python</span>
+                        <span>JavaScript</span>
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>Bootstrap</span>
+                        <span>REST API</span>
+                        <span>Async/Await</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h4><i class="fas fa-database"></i> Databases &amp; Tools</h4>
+                    <div class="pill-wrap">
+                        <span>MongoDB</span>
+                        <span>MySQL</span>
+                        <span>SQL (DDL, DML, DQL, DCL, TCL, Joins, Subqueries)</span>
+                        <span>Git &amp; GitHub</span>
+                        <span>VS Code</span>
+                        <span>Hoppscotch</span>
+                    </div>
+                </div>
+
+                <div class="step-footer">
+                    <button type="button" class="step-prev-btn" data-jump="2"><i class="fas fa-arrow-left"></i> Projects</button>
+                    <button type="button" class="step-next-btn" data-jump="4">Education <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STOP 4: EDUCATION & CERTIFICATIONS (Left) -->
+        <section class="stage-card align-left" data-stop="4" aria-label="Education and Certifications">
+            <div class="glass-card">
+                <span class="card-kicker">04 &bull; CREDENTIALS</span>
+                <h2 class="card-title">Education &amp; <span class="gradient-text">Certifications</span></h2>
+
+                <article class="mini-block featured">
+                    <div class="block-head">
+                        <div>
+                            <h3>B.E. Computer Science &amp; Engineering</h3>
+                            <p class="block-org">Gujarat Technological University (GTU)</p>
+                        </div>
+                        <span class="block-date">2022 &ndash; 2026</span>
+                    </div>
+                    <p class="block-desc"><strong>CGPA: 7.87</strong></p>
+                </article>
+
+                <article class="mini-block">
+                    <div class="block-head">
+                        <div>
+                            <h3>AI Internship &mdash; IBM SkillBuild (CSRBOX)</h3>
+                            <p class="block-org">Agentic AI, Prompt Engineering, AI &amp; ML</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="mini-block">
+                    <div class="block-head">
+                        <div>
+                            <h3>Python Full Stack Development</h3>
+                            <p class="block-org">QSpiders &bull; Python, SQL, HTML, CSS, JS</p>
+                        </div>
+                    </div>
+                </article>
+
+                <p class="hobby-note">
+                    <i class="fas fa-baseball-bat-ball"></i> Hobbies: Cricket, Badminton &amp; building mini tech projects.
+                </p>
+
+                <div class="step-footer">
+                    <button type="button" class="step-prev-btn" data-jump="3"><i class="fas fa-arrow-left"></i> Skills</button>
+                    <button type="button" class="step-next-btn" data-jump="5">Contact <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STOP 5: CONTACT (Right) -->
+        <section class="stage-card align-right" data-stop="5" aria-label="Contact">
+            <div class="glass-card">
+                <span class="card-kicker">05 &bull; CONNECT</span>
+                <h2 class="card-title">Let&rsquo;s <span class="gradient-text">Build Together</span></h2>
+
+                <div class="contact-quick">
+                    <a href="mailto:kadammann31@gmail.com"><i class="fas fa-envelope"></i> kadammann31@gmail.com</a>
+                    <a href="tel:+919016991020"><i class="fas fa-phone"></i> +91 90169 91020</a>
+                </div>
+
+                <form class="compact-form" id="contact-form">
+                    <input type="text" id="sender-name" name="name" placeholder="Your Name" required>
+                    <input type="email" id="sender-email" name="email" placeholder="Your Email" required>
+                    <textarea id="sender-message" name="message" rows="3" placeholder="Message..." required></textarea>
+                    <button type="submit" class="btn btn-primary btn-full"><i class="fas fa-paper-plane"></i> Send Message</button>
+                    <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+                </form>
+
+                <div class="step-footer">
+                    <button type="button" class="step-prev-btn" data-jump="4"><i class="fas fa-arrow-left"></i> Education</button>
+                    <button type="button" class="step-next-btn" data-jump="0"><i class="fas fa-rotate-right"></i> Loop City</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Smooth Scroll Track Driver -->
+    <div class="scroll-track" id="scroll-track" aria-hidden="true"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
     <script src="main.js"></script>
-    <script>
-        const navToggle = document.getElementById('nav-toggle');
-        const navMenu = document.getElementById('nav-menu');
-        navToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-            navToggle.classList.toggle('active');
-        });
-    </script>
-    </body>
-    </html>
+</body>
+</html>
